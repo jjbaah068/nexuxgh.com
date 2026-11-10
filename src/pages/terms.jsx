@@ -1,6 +1,6 @@
 import LegalPage from "../components/legalpage";
 import { TERMS } from "../content/legal";
-import termsHero from "../assets/images/hero1.png";
+import termsHero from "../assets/images/hero1.webp";
 
 export default function Terms() {
     return (

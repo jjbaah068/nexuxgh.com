@@ -4,7 +4,7 @@ import Navbar from "../components/navbar";
 import Footer from "../components/footer";
 import { Helmet } from "react-helmet-async";
 import { ARTICLES } from "../content/articles";
-import insightimg from '../assets/images/insights1.png'
+import insightimg from '../assets/images/insights1.webp'
 const SLIDE_MS = 5000;
 
 /* ── Page styles (fonts now live globally in index.css) ─────────── */

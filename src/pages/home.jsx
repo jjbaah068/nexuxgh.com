@@ -1,11 +1,11 @@
 import { useEffect, useRef, useState } from "react";
 import Navbar from "../components/navbar";
 import Footer from "../components/footer";
-import ab from "../assets/images/image2.png";
+import ab from "../assets/images/image2.webp";
 import { Player } from "@lottiefiles/react-lottie-player";
-import hero from "../assets/images/img4.png";
+import hero from "../assets/images/img4.webp";
 import { Helmet } from "react-helmet-async";
-import ctaImg from '../assets/images/img8.png'
+import ctaImg from '../assets/images/img8.webp'
 
 /* ── Page styles (fonts now live globally in index.css) ─────────── */
 const ANIM_STYLES = `

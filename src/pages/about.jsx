@@ -3,11 +3,11 @@ import { Link } from "react-router";
 import Navbar from "../components/navbar";
 import Footer from "../components/footer";
 import { Player } from "@lottiefiles/react-lottie-player";
-import abouthero from "../assets/images/img3.png";
-// import arhin from "../assets/images/arhin.JPG"
-import james from "../assets/images/james1.jpg";
-import john from "../assets/images/john1.jpeg";
-import operateImg from "../assets/images/operateImg.jpeg";
+import abouthero from "../assets/images/img3.webp";
+// import arhin from "../assets/images/arhin.webp"
+import james from "../assets/images/james1.webp";
+import john from "../assets/images/john1.webp";
+import operateImg from "../assets/images/operateImg.webp";
 import { Helmet } from "react-helmet-async";
 
 /* ── Page styles (fonts now live globally in index.css) ─────────── */
@@ -113,6 +113,8 @@ const TEAM = [
     { role: "Strategy Lead", name: "Owuraku Arhin", img: null, linkedin: "https://www.linkedin.com/in/owuraku-arhin-oz/" },
     { role: "Lead Engineer", name: "James Junior Baah", img: james, linkedin: "https://www.linkedin.com/in/james-kojo-junior-baah/" },
     { role: "Growth & Partnerships Lead", name: "John Tenkorang", img: john, linkedin: "https://www.linkedin.com/in/johntenkorang/" },
+    { role: "Operations Lead", name: "Emmanuella Cecilia Aidoo", img: null, linkedin: "https://www.linkedin.com/in/emmanuella-cecilia-aidoo/" },
+    { role: "Frontend Engineer", name: "Vonette Aboe", img: null, linkedin: "https://www.linkedin.com/in/vonaboe/" },
 ];
 
 const HOW_WE_OPERATE = [

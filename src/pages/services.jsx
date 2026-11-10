@@ -1,12 +1,12 @@
 import { useState, useEffect } from "react";
 import Navbar from "../components/navbar";
 import Footer from "../components/footer";
-import servicesHero from "../assets/images/img5.png";
-import brandImg from "../assets/images/brandImg.png";
-import socialImg from "../assets/images/socialImg.png";
-import wbdev1 from "../assets/images/wbdev1.png";
-import wbdev2 from "../assets/images/wbdev2.png";
-import growthImg from "../assets/images/growthImg.png";
+import servicesHero from "../assets/images/img5.webp";
+import brandImg from "../assets/images/brandImg.webp";
+import socialImg from "../assets/images/socialImg.webp";
+import wbdev1 from "../assets/images/wbdev1.webp";
+import wbdev2 from "../assets/images/wbdev2.webp";
+import growthImg from "../assets/images/growthImg.webp";
 import { Helmet } from "react-helmet-async";
 
 /* ── Page styles (fonts now live globally in index.css) ─────────── */

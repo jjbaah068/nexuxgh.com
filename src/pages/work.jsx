@@ -2,12 +2,12 @@ import { useEffect } from "react";
 import { Link } from "react-router";
 import Navbar from "../components/navbar";
 import Footer from "../components/footer";
-import workHero from "../assets/images/workshero.jpeg";
+import workHero from "../assets/images/workshero.webp";
 import nexuxVideo from "../assets/videos/nexux1.mp4";
-import philgoodImg from "../assets/images/philgoodmockup1.png";
-import melanuImg from "../assets/images/melanumockup.png";
+import philgoodImg from "../assets/images/philgoodmockup1.webp";
+import melanuImg from "../assets/images/melanumockup.webp";
 import { Helmet } from "react-helmet-async";
-import workCta from '../assets/images/img6.png'
+import workCta from '../assets/images/img6.webp'
 
 /* ── Page styles (fonts now live globally in index.css) ─────────── */
 const STYLES = `

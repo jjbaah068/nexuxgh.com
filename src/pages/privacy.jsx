@@ -1,6 +1,6 @@
 import LegalPage from "../components/legalpage";
 import { PRIVACY_POLICY } from "../content/legal";
-import privacyHero from "../assets/images/privacy.jpg";
+import privacyHero from "../assets/images/privacy.webp";
 
 export default function Privacy() {
     return (

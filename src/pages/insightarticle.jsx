@@ -4,7 +4,7 @@ import { Helmet } from "react-helmet-async";
 import Navbar from "../components/navbar";
 import Footer from "../components/footer";
 import { ARTICLES } from "../content/articles";
-import arhinImg from "../assets/images/arhin.JPG";
+import arhinImg from "../assets/images/arhin.webp";
 
 const FONTS = `@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');`;
 

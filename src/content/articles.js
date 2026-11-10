@@ -1,5 +1,5 @@
-import a1 from "../assets/images/a1.jpeg";
-import a2 from "../assets/images/a2.png"
+import a1 from "../assets/images/a1.webp";
+import a2 from "../assets/images/a2.webp"
 
 
 export const ARTICLES = [

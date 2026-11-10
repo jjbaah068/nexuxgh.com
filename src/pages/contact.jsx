@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 import Navbar from "../components/navbar";
 import Footer from "../components/footer";
 import { Helmet } from "react-helmet-async";
-import contactHero from "../assets/images/img7.png"; 
+import contactHero from "../assets/images/img7.webp"; 
 
 /* ── Page styles (fonts now live globally in index.css) ─────────── */
 const STYLES = `
