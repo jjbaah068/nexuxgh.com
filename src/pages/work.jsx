@@ -4,10 +4,13 @@ import Navbar from "../components/navbar";
 import Footer from "../components/footer";
 import workHero from "../assets/images/workshero.webp";
 import nexuxVideo from "../assets/videos/nexux1.mp4";
-import philgoodImg from "../assets/images/philgoodmockup1.webp";
-import melanuImg from "../assets/images/melanumockup.webp";
 import { Helmet } from "react-helmet-async";
 import workCta from '../assets/images/img6.webp'
+import ledgerockLogo from "../assets/images/brands/ledgerock.webp";
+import aklassLogo from "../assets/images/brands/aklass.webp";
+import drcMark from "../assets/images/brands/drc-mark.svg";
+import nexkudiLogo from "../assets/images/brands/nexkudi.svg";
+import philgoodLogo from "../assets/images/brands/philgood.jpeg";
 
 /* ── Page styles (fonts now live globally in index.css) ─────────── */
 const STYLES = `
@@ -39,50 +42,34 @@ const STYLES = `
   .reveal { opacity:0; transform:translateY(22px); transition: opacity .55s ease, transform .55s ease; }
   .reveal.in { opacity:1; transform:translateY(0); }
 
-  /* ---------- Project cards: curtain reveal on scroll ---------- */
-  .proj-card {
-    opacity: 0;
-    clip-path: inset(18% 0 0 0 round 1.25rem);
-    transform: translateY(40px);
-    transition:
-      clip-path 1.1s cubic-bezier(.16,1,.3,1),
-      transform 1.1s cubic-bezier(.16,1,.3,1),
-      opacity .6s ease,
-      box-shadow .4s ease;
-  }
-  .proj-card.in {
-    opacity: 1;
-    clip-path: inset(0 0 0 0 round 1.25rem);
-    transform: translateY(0);
-  }
-  .proj-card:hover { box-shadow: 0 30px 70px rgba(11,31,58,0.14); }
-
-  .proj-stage img { transition: transform 1.2s cubic-bezier(.16,1,.3,1); }
-  .proj-card:hover .proj-stage img { transform: scale(1.05) translateY(-6px); }
-
-  @keyframes floatUp {
-    0%, 100% { transform: translateY(0); }
-    50%      { transform: translateY(-10px); }
-  }
-  .mockup-float { animation: floatUp 5s ease-in-out infinite; }
-
-  .proj-card .proj-tag { transition: background .25s, color .25s; }
-  .proj-card:hover .proj-tag { background: #00BFA6; color: white; }
-
   /* ---------- Testimonials ---------- */
   .testi-card { transition: border-color .2s, transform .2s; }
   .testi-card:hover { border-color: rgba(0,191,166,0.35); transform: translateY(-3px); }
 
+  /* ---------- Brand marquee ---------- */
+  @keyframes marqueeLeft  { from { transform: translateX(0); }    to { transform: translateX(-50%); } }
+  @keyframes marqueeRight { from { transform: translateX(-50%); } to { transform: translateX(0); } }
+  .marquee {
+    overflow: hidden;
+    mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+  }
+  .marquee-track { display: flex; width: max-content; animation: marqueeLeft 40s linear infinite; }
+  .marquee-track.reverse { animation-name: marqueeRight; }
+  .marquee:hover .marquee-track { animation-play-state: paused; }
+
+
   @media (prefers-reduced-motion: reduce) {
-    .hero-media, .hero-line > span, .hero-rule, .hero-soft, .mockup-float { animation: none !important; }
-    .proj-card { clip-path: none; transform: none; opacity: 1; transition: none; }
+    .marquee-track { animation: none !important; flex-wrap: wrap; width: auto; justify-content: center; }
+    .marquee-track [aria-hidden="true"] { display: none; }
+    .hero-media, .hero-line > span, .hero-rule, .hero-soft { animation: none !important; }
   }
 `;
 
-/* ── Scroll reveal (handles .reveal and .proj-card) ─────────────── */
+/* ── Scroll reveal ─────────────────────────────────────────────── */
 function useReveal() {
     useEffect(() => {
-        const els = document.querySelectorAll(".reveal, .proj-card");
+        const els = document.querySelectorAll(".reveal");
         const io = new IntersectionObserver(
             (entries) => entries.forEach((e) => e.isIntersecting && e.target.classList.add("in")),
             { threshold: 0.15 }
@@ -94,29 +81,6 @@ function useReveal() {
 
 /* ── DATA ───────────────────────────────────────────────────────── */
 const WORK_HERO_LINES = ["Work that moves", "the needle for", "growing brands."];
-
-const PROJECTS = [
-    {
-        id: 1,
-        client: "PhilGood Homes",
-        category: "Web Design & Development",
-        headline: "An apartment booking platform designed to turn visitors into guests.",
-        result: "Live booking system launched",
-        img: philgoodImg,
-        accent: "#F59F00",
-        stageBg: "linear-gradient(160deg, #f4f7fb 0%, #e3eaf3 100%)",
-    },
-    {
-        id: 2,
-        client: "Melanu",
-        category: "Web Design & Development",
-        headline: "A skincare website that celebrates African beauty and turns browsers into buyers.",
-        result: "Brand presence launched online",
-        img: melanuImg,
-        accent: "#C8860A",
-        stageBg: "linear-gradient(160deg, #faf3ea 0%, #efe0cc 100%)",
-    },
-];
 
 const TESTIMONIALS = [
     {
@@ -133,61 +97,76 @@ const TESTIMONIALS = [
     },
 ];
 
-/* ── PROJECT CARD ───────────────────────────────────────────────── */
-function ProjectCard({ project, delay = 0 }) {
+/* ── BRANDS (marquee) ───────────────────────────────────────────────
+   Brands with a `logo` show the image; the rest render a typeset
+   wordmark until a logo file is added. */
+const BRANDS = [
+    { name: "PhilGood Homes", logo: philgoodLogo, logoH: 80, rounded: true },
+    { name: "LedgeRock", logo: ledgerockLogo, logoH: 56 },
+    { name: "Melanu", wordmark: { font: "Georgia, serif", color: "#C8860A", size: 28, italic: true, tracking: "0.02em" } },
+    { name: "Aklass Homes", logo: aklassLogo, logoH: 64 },
+    { name: "Dansoman Run Club", logo: drcMark, logoBg: "#134db9", logoH: 22, label: "Dansoman Run Club" },
+    { name: "Dear December", wordmark: { font: "'DM Serif Display', Georgia, serif", color: "#FF746D", size: 26, italic: true } },
+    { name: "NexKudi", logo: nexkudiLogo, logoH: 44, lockup: { color: "#172B4D", size: 24, weight: 400, tracking: "-0.4px" } },
+];
+
+function BrandTile({ brand, hidden = false }) {
     return (
-        <article
-            className="proj-card group bg-white rounded-[1.25rem] overflow-hidden flex flex-col border border-gray-100"
-            style={{ transitionDelay: `${delay}ms` }}
+        <div
+            {...(hidden ? { "aria-hidden": "true" } : {})}
+            className="brand-tile shrink-0 mx-2.5 w-[220px] h-[120px] md:w-[250px] md:h-[130px] bg-white border border-gray-100 rounded-2xl flex items-center justify-center px-6"
         >
-            {/* Stage — the mockup gets the spotlight */}
-            <div
-                className="proj-stage relative aspect-[4/3] flex items-center justify-center overflow-hidden"
-                style={{ background: project.stageBg }}
-            >
-                {/* soft spotlight behind the mockup */}
-                <div
-                    className="absolute inset-0 pointer-events-none"
-                    style={{ background: "radial-gradient(ellipse 60% 50% at 50% 55%, rgba(255,255,255,.85), transparent 70%)" }}
-                />
-                <div className="mockup-float relative w-[82%] h-[82%] flex items-center justify-center">
-                    <img
-                        src={project.img}
-                        alt={`${project.client} website mockup`}
-                        loading="lazy"
-                        className="max-w-full max-h-full object-contain"
-                        style={{ filter: "drop-shadow(0 24px 40px rgba(11,31,58,.18))" }}
-                    />
-                </div>
-
-                {/* Client name, bottom-left like a title card */}
-                <span className="absolute left-6 bottom-5 text-[#0B1F3A]/55 text-xs font-semibold tracking-wide">
-                    {project.client}
+            {brand.logo ? (
+                <span className="flex items-center gap-3">
+                    {brand.logoBg ? (
+                        <span className="flex items-center justify-center rounded-lg px-3 py-2.5" style={{ background: brand.logoBg }}>
+                            <img src={brand.logo} alt={brand.label ? "" : brand.name} loading="lazy" style={{ height: brand.logoH }} className="w-auto" />
+                        </span>
+                    ) : (
+                        <img src={brand.logo} alt={brand.label || brand.lockup ? "" : brand.name} loading="lazy" style={{ height: brand.logoH }} className={`w-auto max-w-[170px] object-contain${brand.rounded ? " rounded-xl" : ""}`} />
+                    )}
+                    {brand.label && (
+                        <span className="text-[#0B1F3A] font-extrabold uppercase leading-[1.05] text-[13px] tracking-wide">
+                            {brand.label.split(" ").map((w) => <span key={w} className="block">{w}</span>)}
+                        </span>
+                    )}
+                    {brand.lockup && (
+                        <span
+                            className="whitespace-nowrap"
+                            style={{ color: brand.lockup.color, fontSize: brand.lockup.size, fontWeight: brand.lockup.weight, letterSpacing: brand.lockup.tracking }}
+                        >
+                            {brand.name}
+                        </span>
+                    )}
                 </span>
-            </div>
-
-            {/* Content */}
-            <div className="p-7 md:p-8 flex flex-col gap-4 flex-1">
+            ) : (
                 <span
-                    className="proj-tag self-start text-[10px] font-bold tracking-widest uppercase px-3 py-1 rounded-full"
-                    style={{ background: `${project.accent}14`, color: project.accent }}
+                    className="whitespace-nowrap"
+                    style={{
+                        fontFamily: brand.wordmark.font,
+                        color: brand.wordmark.color,
+                        fontSize: brand.wordmark.size,
+                        fontWeight: brand.wordmark.weight ?? 400,
+                        fontStyle: brand.wordmark.italic ? "italic" : "normal",
+                        letterSpacing: brand.wordmark.tracking ?? "normal",
+                    }}
                 >
-                    {project.category}
+                    {brand.name}
                 </span>
+            )}
+        </div>
+    );
+}
 
-                <h3
-                    className="text-[#0B1F3A] font-bold leading-snug tracking-tight flex-1"
-                    style={{ fontSize: "clamp(18px,1.7vw,22px)" }}
-                >
-                    {project.headline}
-                </h3>
-
-                <div className="flex items-center gap-2 pt-4 border-t border-gray-100">
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#00BFA6]" />
-                    <span className="text-[#00BFA6] text-xs font-bold">{project.result}</span>
-                </div>
+function BrandMarquee({ brands, reverse = false, duration = 40 }) {
+    return (
+        <div className="marquee py-2.5">
+            <div className={`marquee-track${reverse ? " reverse" : ""}`} style={{ animationDuration: `${duration}s` }}>
+                {brands.map((b) => <BrandTile key={b.name} brand={b} />)}
+                {/* duplicate set for a seamless loop */}
+                {brands.map((b) => <BrandTile key={`${b.name}-dup`} brand={b} hidden />)}
             </div>
-        </article>
+        </div>
     );
 }
 
@@ -201,7 +180,7 @@ export default function Work() {
         <>
             <Helmet>
                 <title>Our Work</title>
-                <meta name="description" content="See how Nexux has helped brands in Ghana grow through web design, brand strategy, digital marketing, and growth systems." />
+                <meta name="description" content="See how Nexux has helped brands in Ghana and around the world grow through web design, brand strategy, digital marketing, and growth systems." />
             </Helmet>
 
             <style>{STYLES}</style>
@@ -260,7 +239,7 @@ export default function Work() {
                             </p>
                             <div className="hero-soft flex flex-wrap gap-3" style={{ animationDelay: "1.7s" }}>
                                 <a
-                                    href="#projects"
+                                    href="#brands"
                                     className="bg-[#00BFA6] hover:bg-[#00a892] text-white font-semibold text-sm px-7 py-3.5 rounded-lg transition-colors duration-200"
                                     style={{ boxShadow: "0 8px 30px rgba(0,191,166,.3)" }}
                                 >
@@ -278,24 +257,22 @@ export default function Work() {
                 </div>
             </section>
 
-            {/* ── PROJECTS ─────────────────────────────────────────── */}
-            <section id="projects" className="bg-[#F5F7FA] px-6 py-24 scroll-mt-20">
-                <div className="max-w-6xl mx-auto">
-                    <div className="flex flex-wrap items-end justify-between gap-6 mb-12">
-                        <div>
-                            <span className="reveal block text-[#00BFA6] text-[11px] font-semibold tracking-widest uppercase mb-3">Selected Work</span>
-                            <h2 className="reveal text-[#0B1F3A] font-extrabold leading-tight tracking-tight"
-                                style={{ fontSize: "clamp(26px,3.5vw,44px)", maxWidth: 480 }}>
-                                Brands we’ve helped launch and grow.
-                            </h2>
-                        </div>
-                    </div>
+            {/* ── BRANDS WE WORK WITH ──────────────────────────────── */}
+            <section id="brands" className="bg-[#F5F7FA] pb-24 scroll-mt-20">
+                <div className="max-w-6xl mx-auto px-6 pt-24 mb-12 text-center">
+                    <span className="reveal block text-[#00BFA6] text-[11px] font-semibold tracking-widest uppercase mb-3">Our Clients</span>
+                    <h2 className="reveal text-[#0B1F3A] font-extrabold leading-tight tracking-tight mx-auto"
+                        style={{ fontSize: "clamp(26px,3.5vw,44px)", maxWidth: 560 }}>
+                        Brands we work with.
+                    </h2>
+                    <p className="reveal text-[#0B1F3A]/55 text-sm md:text-base leading-relaxed mt-4 mx-auto" style={{ maxWidth: 460 }}>
+                        From hospitality and real estate to skincare, community and apps, brands in Ghana and around the world trust Nexux to build how they show up online.
+                    </p>
+                </div>
 
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
-                        {PROJECTS.map((project, i) => (
-                            <ProjectCard key={project.id} project={project} delay={i * 150} />
-                        ))}
-                    </div>
+                <div className="reveal">
+                    <BrandMarquee brands={BRANDS} duration={42} />
+                    <BrandMarquee brands={[...BRANDS.slice(3), ...BRANDS.slice(0, 3)]} reverse duration={48} />
                 </div>
             </section>
 
